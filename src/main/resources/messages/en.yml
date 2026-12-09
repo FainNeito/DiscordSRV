@@ -175,6 +175,18 @@ DiscordChatChannelListCommandFormatNoOnlinePlayers: "**No online players**"
 DiscordChatChannelListCommandPlayerFormat: "%displayname%"
 DiscordChatChannelListCommandAllPlayersSeparator: ", "
 
+# Optional rich reply to an exact -ip command in the configured Discord server.
+# Enable on only one bot per Discord server.
+DiscordServerIpResponse:
+  Enabled: false
+  GuildId: ""
+  Embed:
+    Color: "#F58B24"
+    Title:
+      Text: "Minecraft Server IP"
+    ThumbnailUrl: ""
+    Description: ""
+
 # Minecraft -> Discord notification messages
 #
 #
