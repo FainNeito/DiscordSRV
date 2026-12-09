@@ -26,6 +26,7 @@ import github.scarsz.discordsrv.DiscordSRV;
 import github.scarsz.discordsrv.api.events.*;
 import github.scarsz.discordsrv.hooks.DynmapHook;
 import github.scarsz.discordsrv.hooks.VaultHook;
+import github.scarsz.discordsrv.objects.MessageFormat;
 import github.scarsz.discordsrv.objects.proxy.CommandSenderDynamicProxy;
 import github.scarsz.discordsrv.util.*;
 import net.dv8tion.jda.api.entities.Message;
@@ -73,6 +74,20 @@ public class DiscordChatListener extends ListenerAdapter {
             if (DiscordSRV.config().getBoolean("DiscordChatChannelBlockWebhooks")) {
                 DiscordSRV.debug(Debug.DISCORD_TO_MINECRAFT, "Received Discord message from webhook " + event.getAuthor() + " but DiscordChatChannelBlockWebhooks is on");
                 return;
+            }
+        }
+
+        if (!event.getAuthor().isBot() && !event.isWebhookMessage()
+                && event.getMessage().getContentRaw().trim().equalsIgnoreCase("-ip")
+                && DiscordSRV.config().getOptionalString("DiscordServerIpResponse.GuildId")
+                        .filter(event.getGuild().getId()::equals).isPresent()) {
+            MessageFormat format = DiscordSRV.getPlugin().getMessageFromConfiguration("DiscordServerIpResponse");
+            if (format != null) {
+                Message response = DiscordSRV.translateMessage(format, (value, allowMarkdown) -> value);
+                if (response != null) {
+                    DiscordUtil.queueMessage(event.getChannel(), response);
+                    return;
+                }
             }
         }
 
